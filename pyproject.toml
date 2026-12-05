@@ -7,4 +7,5 @@ dependencies = [
 ]
 
 [tool.basedpyright]
+reportAny = false
 reportUnknownMemberType = false
