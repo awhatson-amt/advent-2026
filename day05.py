@@ -108,3 +108,21 @@ df1 = (
 ans1 = df1.select(result).unique().sum().item()
 
 print("Answer 1:", ans1)
+
+df = pl.DataFrame({"result": [0]})
+seen = df
+execute = apply_button(result, button)
+
+while not df.is_empty():
+    df = (
+        df.join(buttons, how="cross")
+        .select(result=execute)
+        .filter(result <= 9999)
+        .unique(result)
+        .join(seen, on=result, how="anti")
+    )
+    seen = pl.concat([seen, df])
+
+ans2 = seen.select(result.sum()).item()
+
+print("Answer 2:", ans2)
